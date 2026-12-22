@@ -12,8 +12,8 @@ return new class extends Migration {
         Schema::create('pokemon_types', function (Blueprint $table) {
             $table->id();
             $table->foreignId('pokemon_id')->constrained();
-            $table->string('type', 30);
-            $table->unique(['pokemon_id', 'type']);
+            $table->foreignId('type_id')->constrained();
+            $table->unique(['pokemon_id', 'type_id']);
             $table->timestamps();
         });
     }
