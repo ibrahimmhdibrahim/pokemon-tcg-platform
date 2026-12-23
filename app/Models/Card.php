@@ -4,9 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
-class Card extends Model
-{
+class Card extends Model {
     protected $fillable = [
         'tcgdex_id',
         'set_id',
@@ -20,7 +20,15 @@ class Card extends Model
         'description',
     ];
 
-    public function Set(): BelongsTo {
+    public function set(): BelongsTo {
         return $this->belongsTo(Set::class);
+    }
+
+    public function trainer(): HasOne {
+        return $this->hasOne(Trainer::class);
+    }
+
+    public function energy(): HasOne {
+        return $this->hasOne(Energy::class);
     }
 }
